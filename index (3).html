@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SHIVA LOVES VITI — THE 3D ROSE 🌹</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #2b0714 0%, #140208 55%, #070104 100%);
+      font-family: 'Montserrat', sans-serif;
+      color: #fff0f5;
+      touch-action: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    /* Loading Overlay */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: radial-gradient(circle at center, #260511 0%, #090104 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-rose {
+      font-size: 56px;
+      animation: pulseRose 1.5s infinite ease-in-out;
+      filter: drop-shadow(0 0 20px rgba(255, 45, 100, 0.75));
+      margin-bottom: 14px;
+    }
+
+    @keyframes pulseRose {
+      0%, 100% { transform: scale(1) rotate(-3deg); }
+      50% { transform: scale(1.14) rotate(3deg); }
+    }
+
+    .loader-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.35rem;
+      letter-spacing: 3px;
+      color: #ffd6e4;
+      text-shadow: 0 0 18px rgba(255, 77, 136, 0.85);
+      margin-bottom: 8px;
+    }
+
+    .loader-sub {
+      font-size: 0.82rem;
+      color: #e2a4b8;
+      letter-spacing: 0.6px;
+    }
+
+    /* Top Header Overlay */
+    .top-ui {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .couple-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(45, 8, 22, 0.62);
+      border: 1px solid rgba(255, 175, 200, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: #ffdce7;
+      box-shadow: 0 4px 20px rgba(255, 30, 90, 0.25);
+      margin-bottom: 6px;
+    }
+
+    .heart-beat {
+      display: inline-block;
+      animation: beat 1.2s infinite ease-in-out;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.28); }
+      60% { transform: scale(1.05); }
+    }
+
+    .main-headline {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 8vw, 3.6rem);
+      font-weight: 400;
+      color: #fff2f6;
+      text-shadow:
+        0 0 14px rgba(255, 64, 129, 0.85),
+        0 0 32px rgba(255, 20, 85, 0.55);
+      line-height: 1.08;
+    }
+
+    /* Bottom Glass Panel & Controls */
+    .bottom-ui {
+      position: fixed;
+      bottom: max(12px, env(safe-area-inset-bottom));
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 14px;
+      pointer-events: none;
+    }
+
+    .quote-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(30, 5, 15, 0.62);
+      border: 1px solid rgba(255, 150, 185, 0.28);
+      border-radius: 18px;
+      padding: 11px 16px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(255, 60, 120, 0.12);
+      margin-bottom: 10px;
+      pointer-events: auto;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.04rem;
+      line-height: 1.32;
+      color: #ffe8ef;
+      margin-bottom: 5px;
+    }
+
+    .petal-tag {
+      font-size: 0.64rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #f8b4c8;
+      opacity: 0.92;
+    }
+
+    .btn-row-primary {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 440px;
+      margin-bottom: 8px;
+      pointer-events: auto;
+    }
+
+    .btn-bloom {
+      flex: 1.25;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 190, 210, 0.48);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #c9184a 0%, #800f2f 100%);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(201, 24, 74, 0.55);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-letter {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 215, 140, 0.65);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #590d22 0%, #3a0616 100%);
+      color: #ffe8b8;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(255, 185, 90, 0.32);
+      animation: glowLetter 2.2s infinite ease-in-out;
+      transition: transform 0.18s ease;
+    }
+
+    @keyframes glowLetter {
+      0%, 100% { box-shadow: 0 4px 18px rgba(255, 190, 100, 0.28); }
+      50% { box-shadow: 0 4px 26px rgba(255, 205, 120, 0.65); }
+    }
+
+    .btn-row-secondary {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 440px;
+      margin-bottom: 6px;
+      pointer-events: auto;
+    }
+
+    .btn-sec {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 165, 195, 0.3);
+      background: rgba(38, 8, 20, 0.68);
+      color: #ffdce7;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .hint-text {
+      font-size: 0.66rem;
+      color: rgba(255, 205, 220, 0.68);
+      letter-spacing: 0.4px;
+      text-align: center;
+    }
+
+    /* Romantic Letter Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 1, 5, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .letter-card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, rgba(52, 10, 26, 0.96) 0%, rgba(24, 4, 12, 0.98) 100%);
+      border: 1.5px solid rgba(255, 205, 145, 0.5);
+      border-radius: 24px;
+      padding: 26px 22px 22px;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.85),
+        0 0 35px rgba(255, 65, 125, 0.35),
+        inset 0 0 24px rgba(255, 190, 130, 0.12);
+      transform: translateY(22px) scale(0.95);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      user-select: text;
+    }
+
+    .modal-backdrop.open .letter-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 195, 160, 0.25);
+    }
+
+    .letter-badge {
+      font-size: 0.68rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #ffd59e;
+      margin-bottom: 4px;
+    }
+
+    .letter-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      color: #fff0f5;
+      text-shadow: 0 0 14px rgba(255, 80, 140, 0.75);
+    }
+
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.24rem;
+      font-weight: 600;
+      line-height: 1.62;
+      color: #fff3f7;
+      white-space: pre-wrap;
+      word-break: break-word;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+      padding: 16px 14px;
+      border: 1px solid rgba(255, 180, 205, 0.16);
+    }
+
+    .letter-footer {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .letter-sign {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.65rem;
+      color: #ffd6a5;
+    }
+
+    .btn-close-letter {
+      padding: 10px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 190, 210, 0.45);
+      background: linear-gradient(135deg, #c9184a, #800f2f);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <div class="loader-rose">🌹</div>
+    <div class="loader-title">SHIVA LOVES VITI</div>
+    <div class="loader-sub">Weaving every petal with "VITI LOVES SHIVA"...</div>
+  </div>
+
+  <!-- 3D Canvas -->
+  <div id="canvas-container"></div>
+
+  <!-- Top Romantic Title -->
+  <div class="top-ui">
+    <div class="couple-pill">VITI <span class="heart-beat">❤️</span> SHIVA</div>
+    <h1 class="main-headline">Shiva Loves Viti</h1>
+  </div>
+
+  <!-- Bottom Quote & Interactive Controls -->
+  <div class="bottom-ui">
+    <div class="quote-card">
+      <div class="quote-text">“Distance means so little when someone means so much.”</div>
+      <div class="petal-tag">✦ Every petal woven from "VITI LOVES SHIVA" ✦</div>
+    </div>
+
+    <div class="btn-row-primary">
+      <button id="bloomBtn" class="btn-bloom">🌹 Full Majestic Bloom</button>
+      <button id="letterBtn" class="btn-letter">💌 For Viti</button>
+    </div>
+
+    <div class="btn-row-secondary">
+      <button id="orbitBtn" class="btn-sec">✨ Auto-Orbit: ON</button>
+      <button id="heartViewBtn" class="btn-sec">💖 Heart View</button>
+    </div>
+
+    <div class="hint-text">1 finger drag to rotate • Pinch/scroll to zoom • Tap petals</div>
+  </div>
+
+  <!-- Love Letter Modal -->
+  <div id="letterModal" class="modal-backdrop">
+    <div class="letter-card">
+      <div class="letter-header">
+        <div class="letter-badge">✦ A Note From Shiva's Heart ✦</div>
+        <div class="letter-heading">For My Viti ❤️</div>
+      </div>
+      <div class="letter-body">Hyyyy Viitiii jaaannnnuuuu 
+Hmmaarrrii Baattt boohhtt unique trrikkeee seee statt huuyyii thiiii orrr aaappp abb merrrii life kiii sbbbseeee maain hisssaaa Hooooo 
+
+Babbbyyyyyyyyy I loooooovvvveeee youuuuuuuuu sooooooooooooo muuccchhhh 
+
+Pllleeeaaassssssseeeeee muujjjeeee chhooddnnaaa mttt pllsss baabbbbbyyyyyyyyy plllsssssssss
+Orrr perr pkkddd keee vinntii rqsstt sabbb 😭🙏🏻
+
+Hmaarreee relationship prr kissiii ki nzzre naa lggeee🫶🏻🧿🧿
+तथास्तु</div>
+      <div class="letter-footer">
+        <div class="letter-sign">— Forever Yours, Shiva 🌹</div>
+        <button id="closeLetterBtn" class="btn-close-letter">Close Letter ❤️🌹</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js with Primary + Fallback CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (function () {
+      const loaderEl = document.getElementById('loader');
+      function hideLoader() {
+        if (loaderEl && !loaderEl.classList.contains('hidden')) {
+          loaderEl.classList.add('hidden');
+        }
+      }
+      // Failsafe so loader never gets stuck
+      setTimeout(hideLoader, 3500);
+
+      // Modal Controls
+      const letterModal = document.getElementById('letterModal');
+      document.getElementById('letterBtn').addEventListener('click', () => {
+        letterModal.classList.add('open');
+      });
+      document.getElementById('closeLetterBtn').addEventListener('click', () => {
+        letterModal.classList.remove('open');
+      });
+      letterModal.addEventListener('click', (e) => {
+        if (e.target === letterModal) letterModal.classList.remove('open');
+      });
+
+      function start3DScene() {
+        if (typeof THREE === 'undefined') {
+          hideLoader();
+          return;
+        }
+
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x120208, 0.045);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.25;
+        container.appendChild(renderer.domElement);
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffb3c6, 0.85);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.PointLight(0xff3377, 2.4, 25);
+        keyLight.position.set(4, 6, 5);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.PointLight(0xffccd5, 2.0, 25);
+        rimLight.position.set(-5, 4, -4);
+        scene.add(rimLight);
+
+        const heartGlowLight = new THREE.PointLight(0xff1e56, 2.2, 8);
+        heartGlowLight.position.set(0, 0.7, 0);
+        scene.add(heartGlowLight);
+
+        // Generate Texture where EVERY Petal is Woven from "VITI LOVES SHIVA" lines
+        function createWovenTextTextures() {
+          const size = 1024;
+          const colorCanvas = document.createElement('canvas');
+          colorCanvas.width = size;
+          colorCanvas.height = size;
+          const ctx = colorCanvas.getContext('2d');
+
+          const alphaCanvas = document.createElement('canvas');
+          alphaCanvas.width = size;
+          alphaCanvas.height = size;
+          const actx = alphaCanvas.getContext('2d');
+
+          // Deep translucent velvet base so text lines stand out vividly
+          const bgGrad = ctx.createRadialGradient(size * 0.5, size * 0.85, 40, size * 0.5, size * 0.45, size * 0.65);
+          bgGrad.addColorStop(0, '#4a0417');
+          bgGrad.addColorStop(0.55, '#8f0d32');
+          bgGrad.addColorStop(1, '#d91e53');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, size, size);
+
+          actx.fillStyle = '#383838';
+          actx.fillRect(0, 0, size, size);
+
+          // Draw curved woven rows of "VITI LOVES SHIVA" filling the entire petal
+          const phrase = 'VITI LOVES SHIVA  •  ';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          actx.textAlign = 'center';
+          actx.textBaseline = 'middle';
+
+          const rows = 26;
+          for (let r = 0; r < rows; r++) {
+            const t = r / (rows - 1);
+            const y = 55 + t * (size - 110);
+            const curveAmp = Math.sin(t * Math.PI) * 34;
+            const fontSize = Math.round(23 + Math.sin(t * Math.PI) * 8);
+
+            ctx.font = `700 ${fontSize}px "Montserrat", sans-serif`;
+            actx.font = `700 ${fontSize}px "Montserrat", sans-serif`;
+
+            // Glowing pink-gold calligraphy lines
+            ctx.fillStyle = r % 3 === 0 ? '#ffe5ec' : (r % 3 === 1 ? '#ffb3c6' : '#ffd6a5');
+            ctx.shadowColor = '#ff2a6d';
+            ctx.shadowBlur = 10;
+
+            actx.fillStyle = '#ffffff';
+
+            const lineStr = phrase.repeat(5);
+            const chars = lineStr.split('');
+            const totalW = size * 0.94;
+            const stepX = totalW / chars.length;
+
+            for (let i = 0; i < chars.length; i++) {
+              const nx = (i / (chars.length - 1)) * 2 - 1; // -1 to 1
+              const px = size * 0.03 + i * stepX;
+              const py = y - (1 - nx * nx) * curveAmp;
+              const angle = nx * 0.28 * Math.sin(t * Math.PI);
+
+              ctx.save();
+              ctx.translate(px, py);
+              ctx.rotate(angle);
+              ctx.fillText(chars[i], 0, 0);
+              ctx.restore();
+
+              actx.save();
+              actx.translate(px, py);
+              actx.rotate(angle);
+              actx.fillText(chars[i], 0, 0);
+              actx.restore();
+            }
+          }
+
+          // Radiating central veins made of "VITI LOVES SHIVA"
+          const veinAngles = [-0.42, -0.2, 0, 0.2, 0.42];
+          veinAngles.forEach((ang) => {
+            ctx.save();
+            ctx.translate(size * 0.5, size * 0.92);
+            ctx.rotate(ang - Math.PI / 2);
+            ctx.font = '700 18px "Montserrat", sans-serif';
+            ctx.fillStyle = '#fff5f8';
+            ctx.shadowColor = '#ffccd5';
+            ctx.shadowBlur = 12;
+            ctx.fillText('VITI LOVES SHIVA • VITI LOVES SHIVA • VITI LOVES SHIVA', 410, 0);
+            ctx.restore();
+
+            actx.save();
+            actx.translate(size * 0.5, size * 0.92);
+            actx.rotate(ang - Math.PI / 2);
+            actx.font = '700 18px "Montserrat", sans-serif';
+            actx.fillStyle = '#ffffff';
+            actx.fillText('VITI LOVES SHIVA • VITI LOVES SHIVA • VITI LOVES SHIVA', 410, 0);
+            actx.restore();
+          });
+
+          // Heart-shaped petal alpha mask with glowing gold-pink border text
+          const maskCanvas = document.createElement('canvas');
+          maskCanvas.width = size;
+          maskCanvas.height = size;
+          const mctx = maskCanvas.getContext('2d');
+
+          mctx.fillStyle = '#000000';
+          mctx.fillRect(0, 0, size, size);
+
+          mctx.beginPath();
+          mctx.moveTo(size * 0.5, size * 0.97);
+          mctx.bezierCurveTo(size * 0.04, size * 0.78, size * 0.02, size * 0.24, size * 0.34, size * 0.10);
+          mctx.quadraticCurveTo(size * 0.5, size * 0.16, size * 0.5, size * 0.18);
+          mctx.quadraticCurveTo(size * 0.5, size * 0.16, size * 0.66, size * 0.10);
+          mctx.bezierCurveTo(size * 0.98, size * 0.24, size * 0.96, size * 0.78, size * 0.5, size * 0.97);
+          mctx.closePath();
+
+          // Combine woven alpha with petal silhouette
+          const aData = actx.getImageData(0, 0, size, size);
+          mctx.fillStyle = '#ffffff';
+          mctx.fill();
+          const mData = mctx.getImageData(0, 0, size, size);
+
+          for (let i = 0; i < mData.data.length; i += 4) {
+            const maskVal = mData.data[i] / 255;
+            const weaveVal = aData.data[i];
+            const finalAlpha = Math.round(maskVal * weaveVal);
+            mData.data[i] = finalAlpha;
+            mData.data[i + 1] = finalAlpha;
+            mData.data[i + 2] = finalAlpha;
+            mData.data[i + 3] = 255;
+          }
+          mctx.putImageData(mData, 0, 0);
+
+          // Glowing edge rim on color texture
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(size * 0.5, size * 0.97);
+          ctx.bezierCurveTo(size * 0.04, size * 0.78, size * 0.02, size * 0.24, size * 0.34, size * 0.10);
+          ctx.quadraticCurveTo(size * 0.5, size * 0.16, size * 0.5, size * 0.18);
+          ctx.quadraticCurveTo(size * 0.5, size * 0.16, size * 0.66, size * 0.10);
+          ctx.bezierCurveTo(size * 0.98, size * 0.24, size * 0.96, size * 0.78, size * 0.5, size * 0.97);
+          ctx.closePath();
+          ctx.lineWidth = 14;
+          ctx.strokeStyle = 'rgba(255, 215, 175, 0.9)';
+          ctx.shadowColor = '#ff758f';
+          ctx.shadowBlur = 18;
+          ctx.stroke();
+          ctx.restore();
+
+          const mapTex = new THREE.CanvasTexture(colorCanvas);
+          const alphaTex = new THREE.CanvasTexture(maskCanvas);
+          mapTex.anisotropy = 4;
+          alphaTex.anisotropy = 4;
+
+          return { mapTex, alphaTex };
+        }
+
+        const { mapTex, alphaTex } = createWovenTextTextures();
+
+        // Sculpted 3D Curved Petal Geometry
+        function createPetalGeometry(width, height, curl, cup) {
+          const segW = 18;
+          const segH = 22;
+          const geo = new THREE.PlaneGeometry(width, height, segW, segH);
+          const pos = geo.attributes.position;
+
+          for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i);
+            const y = pos.getY(i);
+            const u = x / (width * 0.5); // -1..1
+            const v = (y + height * 0.5) / height; // 0 (base) .. 1 (tip)
+
+            // Cup inwards horizontally + graceful outward curl at top edge
+            const cupZ = (1 - u * u) * cup * Math.sin(v * Math.PI * 0.85);
+            const tipCurlZ = -Math.pow(Math.max(0, v - 0.35), 2.1) * curl;
+            const waveZ = Math.sin(u * Math.PI * 1.5) * 0.04 * v;
+
+            pos.setX(i, x * (0.45 + 0.65 * Math.sin(v * Math.PI * 0.72)));
+            pos.setY(i, v * height);
+            pos.setZ(i, cupZ + tipCurlZ + waveZ);
+          }
+
+          geo.computeVertexNormals();
+          return geo;
+        }
+
+        const roseGroup = new THREE.Group();
+        roseGroup.position.y = -0.35;
+        scene.add(roseGroup);
+
+        const petals = [];
+        const layers = [
+          { count: 4, radius: 0.14, width: 0.72, height: 1.05, closedTilt: 0.16, openTilt: 0.42, curl: 0.18, cup: 0.28, y: 0.15 },
+          { count: 5, radius: 0.24, width: 0.96, height: 1.25, closedTilt: 0.28, openTilt: 0.68, curl: 0.28, cup: 0.32, y: 0.10 },
+          { count: 6, radius: 0.34, width: 1.22, height: 1.42, closedTilt: 0.42, openTilt: 0.95, curl: 0.38, cup: 0.34, y: 0.04 },
+          { count: 7, radius: 0.44, width: 1.46, height: 1.56, closedTilt: 0.56, openTilt: 1.20, curl: 0.48, cup: 0.35, y: -0.02 },
+          { count: 7, radius: 0.52, width: 1.65, height: 1.68, closedTilt: 0.70, openTilt: 1.42, curl: 0.58, cup: 0.34, y: -0.08 }
+        ];
+
+        const goldenAngle = 2.399963229728653;
+        let petalIndex = 0;
+
+        layers.forEach((layer, lIdx) => {
+          const geo = createPetalGeometry(layer.width, layer.height, layer.curl, layer.cup);
+          for (let i = 0; i < layer.count; i++) {
+            const mat = new THREE.MeshStandardMaterial({
+              map: mapTex,
+              alphaMap: alphaTex,
+              transparent: true,
+              alphaTest: 0.08,
+              side: THREE.DoubleSide,
+              roughness: 0.36,
+              metalness: 0.15,
+              emissive: new THREE.Color(0x590820),
+              emissiveIntensity: 0.55
+            });
+
+            const mesh = new THREE.Mesh(geo, mat);
+            const pivot = new THREE.Group();
+            const angle = petalIndex * goldenAngle + lIdx * 0.45;
+
+            pivot.position.set(
+              Math.cos(angle) * layer.radius,
+              layer.y,
+              Math.sin(angle) * layer.radius
+            );
+            pivot.rotation.y = -angle + Math.PI / 2;
+
+            mesh.rotation.x = layer.closedTilt;
+            pivot.add(mesh);
+            roseGroup.add(pivot);
+
+            petals.push({
+              mesh,
+              pivot,
+              closedTilt: layer.closedTilt,
+              openTilt: layer.openTilt,
+              phase: petalIndex * 0.65,
+              tapBoost: 0
+            });
+            petalIndex++;
+          }
+        });
+
+        // Glowing 3D Crystal Heart in the Center of the Rose
+        const heartShape = new THREE.Shape();
+        const hs = 0.022;
+        heartShape.moveTo(0, 5 * hs);
+        heartShape.bezierCurveTo(0, 5 * hs, -5 * hs, 0, -10 * hs, 0);
+        heartShape.bezierCurveTo(-16 * hs, 0, -16 * hs, 8 * hs, -16 * hs, 8 * hs);
+        heartShape.bezierCurveTo(-16 * hs, 14 * hs, -9 * hs, 19 * hs, 0, 25 * hs);
+        heartShape.bezierCurveTo(9 * hs, 19 * hs, 16 * hs, 14 * hs, 16 * hs, 8 * hs);
+        heartShape.bezierCurveTo(16 * hs, 8 * hs, 16 * hs, 0, 10 * hs, 0);
+        heartShape.bezierCurveTo(5 * hs, 0, 0, 5 * hs, 0, 5 * hs);
+
+        const heartGeo = new THREE.ExtrudeGeometry(heartShape, {
+          depth: 0.16,
+          bevelEnabled: true,
+          bevelSegments: 4,
+          steps: 1,
+          bevelSize: 0.05,
+          bevelThickness: 0.05
+        });
+        heartGeo.center();
+
+        const heartMat = new THREE.MeshStandardMaterial({
+          color: 0xff1e56,
+          emissive: 0xff0a45,
+          emissiveIntensity: 0.95,
+          roughness: 0.15,
+          metalness: 0.35
+        });
+        const centerHeart = new THREE.Mesh(heartGeo, heartMat);
+        centerHeart.rotation.z = Math.PI;
+        centerHeart.position.set(0, 0.72, 0);
+        roseGroup.add(centerHeart);
+
+        // Stem & Green Sepals
+        const stemCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, -0.05, 0),
+          new THREE.Vector3(0.06, -1.1, 0.04),
+          new THREE.Vector3(-0.05, -2.3, -0.04),
+          new THREE.Vector3(0.02, -3.5, 0.02)
+        ]);
+        const stemGeo = new THREE.TubeGeometry(stemCurve, 24, 0.065, 10, false);
+        const stemMat = new THREE.MeshStandardMaterial({ color: 0x1b4332, roughness: 0.65 });
+        const stemMesh = new THREE.Mesh(stemGeo, stemMat);
+        roseGroup.add(stemMesh);
+
+        const sepalGeo = createPetalGeometry(0.32, 0.72, 0.45, 0.12);
+        const sepalMat = new THREE.MeshStandardMaterial({
+          color: 0x2d6a4f,
+          side: THREE.DoubleSide,
+          roughness: 0.55
+        });
+        for (let s = 0; s < 5; s++) {
+          const sp = new THREE.Mesh(sepalGeo, sepalMat);
+          const ang = (s / 5) * Math.PI * 2;
+          sp.position.set(Math.cos(ang) * 0.22, -0.08, Math.sin(ang) * 0.22);
+          sp.rotation.y = -ang + Math.PI / 2;
+          sp.rotation.x = 1.85;
+          roseGroup.add(sp);
+        }
+
+        // Floating Glowing Particles & Mini Hearts
+        const particleCount = 130;
+        const pGeo = new THREE.BufferGeometry();
+        const pPos = new Float32Array(particleCount * 3);
+        const pSpeed = new Float32Array(particleCount);
+        for (let i = 0; i < particleCount; i++) {
+          pPos[i * 3] = (Math.random() - 0.5) * 9;
+          pPos[i * 3 + 1] = (Math.random() - 0.5) * 8;
+          pPos[i * 3 + 2] = (Math.random() - 0.5) * 9;
+          pSpeed[i] = 0.004 + Math.random() * 0.008;
+        }
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+        const pMat = new THREE.PointsMaterial({
+          color: 0xff8fab,
+          size: 0.075,
+          transparent: true,
+          opacity: 0.8
+        });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        // Custom Smooth Touch & Mouse Orbit + Pinch Zoom
+        let spherical = { radius: 4.9, theta: 0.3, phi: 1.08 };
+        let targetSpherical = { radius: 4.9, theta: 0.3, phi: 1.08 };
+        let isDragging = false;
+        let prevPointer = { x: 0, y: 0 };
+        let prevPinchDist = 0;
+        let autoOrbit = true;
+
+        function updateCameraPosition() {
+          targetSpherical.phi = Math.max(0.28, Math.min(2.35, targetSpherical.phi));
+          targetSpherical.radius = Math.max(2.3, Math.min(8.5, targetSpherical.radius));
+
+          spherical.radius += (targetSpherical.radius - spherical.radius) * 0.1;
+          spherical.theta += (targetSpherical.theta - spherical.theta) * 0.1;
+          spherical.phi += (targetSpherical.phi - spherical.phi) * 0.1;
+
+          camera.position.x = spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta);
+          camera.position.y = spherical.radius * Math.cos(spherical.phi) + 0.35;
+          camera.position.z = spherical.radius * Math.sin(spherical.phi) * Math.cos(spherical.theta);
+          camera.lookAt(0, 0.35, 0);
+        }
+
+        const domEl = renderer.domElement;
+        domEl.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          prevPointer = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - prevPointer.x;
+          const dy = e.clientY - prevPointer.y;
+          targetSpherical.theta -= dx * 0.008;
+          targetSpherical.phi -= dy * 0.008;
+          prevPointer = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        domEl.addEventListener('wheel', (e) => {
+          targetSpherical.radius += e.deltaY * 0.004;
+        }, { passive: true });
+
+        // Touch gestures
+        domEl.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            isDragging = true;
+            prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          } else if (e.touches.length === 2) {
+            isDragging = false;
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            prevPinchDist = Math.hypot(dx, dy);
+          }
+        }, { passive: true });
+
+        domEl.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 1 && isDragging) {
+            const dx = e.touches[0].clientX - prevPointer.x;
+            const dy = e.touches[0].clientY - prevPointer.y;
+            targetSpherical.theta -= dx * 0.009;
+            targetSpherical.phi -= dy * 0.009;
+            prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          } else if (e.touches.length === 2) {
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            const dist = Math.hypot(dx, dy);
+            if (prevPinchDist > 0) {
+              targetSpherical.radius -= (dist - prevPinchDist) * 0.014;
+            }
+            prevPinchDist = dist;
+          }
+        }, { passive: true });
+
+        domEl.addEventListener('touchend', () => {
+          isDragging = false;
+          prevPinchDist = 0;
+        });
+
+        // Tap Petal Raycaster Shimmer
+        const raycaster = new THREE.Raycaster();
+        const pointerNDC = new THREE.Vector2();
+        domEl.addEventListener('click', (e) => {
+          pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
+          pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+          raycaster.setFromCamera(pointerNDC, camera);
+          const hits = raycaster.intersectObjects(petals.map(p => p.mesh));
+          if (hits.length > 0) {
+            const hitPetal = petals.find(p => p.mesh === hits[0].object);
+            if (hitPetal) hitPetal.tapBoost = 1.0;
+          }
+        });
+
+        // Interactive Buttons
+        let bloomTarget = 0.58; // Start semi-bloomed so woven text & heart are immediately visible
+        let bloomCurrent = 0.25;
+        let isFullBloom = false;
+
+        const bloomBtn = document.getElementById('bloomBtn');
+        bloomBtn.addEventListener('click', () => {
+          isFullBloom = !isFullBloom;
+          bloomTarget = isFullBloom ? 1.0 : 0.15;
+          bloomBtn.textContent = isFullBloom ? '🌷 Close into Bud' : '🌹 Full Majestic Bloom';
+        });
+
+        const orbitBtn = document.getElementById('orbitBtn');
+        orbitBtn.addEventListener('click', () => {
+          autoOrbit = !autoOrbit;
+          orbitBtn.textContent = autoOrbit ? '✨ Auto-Orbit: ON' : '⏸️ Auto-Orbit: OFF';
+        });
+
+        document.getElementById('heartViewBtn').addEventListener('click', () => {
+          isFullBloom = true;
+          bloomTarget = 1.0;
+          bloomBtn.textContent = '🌷 Close into Bud';
+          targetSpherical.phi = 0.36;
+          targetSpherical.radius = 3.35;
+        });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Animation Loop
+        const clock = new THREE.Clock();
+        let firstFrame = true;
+
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+
+          if (autoOrbit && !isDragging) {
+            targetSpherical.theta += 0.0045;
+          }
+          updateCameraPosition();
+
+          bloomCurrent += (bloomTarget - bloomCurrent) * 0.045;
+
+          petals.forEach((p) => {
+            const breathe = Math.sin(t * 1.6 + p.phase) * 0.028;
+            p.tapBoost *= 0.92;
+            const targetAngle = THREE.MathUtils.lerp(p.closedTilt, p.openTilt, bloomCurrent) + breathe + p.tapBoost * 0.18;
+            p.mesh.rotation.x = targetAngle;
+            p.mesh.material.emissiveIntensity = 0.5 + p.tapBoost * 0.9 + Math.sin(t * 2 + p.phase) * 0.08;
+          });
+
+          // Beating Heart in Center
+          const pulse = 1 + Math.sin(t * 4.5) * 0.12 + Math.sin(t * 9) * 0.04;
+          centerHeart.scale.set(pulse, pulse, pulse);
+          centerHeart.rotation.y = t * 0.9;
+          heartGlowLight.intensity = 1.8 + Math.sin(t * 4.5) * 0.7;
+
+          // Floating Particles
+          const arr = particles.geometry.attributes.position.array;
+          for (let i = 0; i < particleCount; i++) {
+            arr[i * 3 + 1] += pSpeed[i];
+            if (arr[i * 3 + 1] > 4.2) arr[i * 3 + 1] = -4.2;
+          }
+          particles.geometry.attributes.position.needsUpdate = true;
+          particles.rotation.y = t * 0.05;
+
+          renderer.render(scene, camera);
+
+          if (firstFrame) {
+            firstFrame = false;
+            setTimeout(hideLoader, 250);
+          }
+        }
+
+        animate();
+      }
+
+      if (typeof THREE !== 'undefined') {
+        start3DScene();
+      } else {
+        const fallback = document.createElement('script');
+        fallback.src = 'https://unpkg.com/three@0.128.0/build/three.min.js';
+        fallback.onload = start3DScene;
+        fallback.onerror = hideLoader;
+        document.head.appendChild(fallback);
+      }
+    })();
+  </script>
+</body>
+</html>
